@@ -37,7 +37,12 @@ def process_docx_file(uploaded_file):
             if not os.path.exists(word_dir):
                 return None, "Invalid DOCX file"
             
-            header_files = ['header1.xml', 'header2.xml', 'header3.xml', 'header4.xml']
+            # Discover all header files dynamically
+            header_files = []
+            for file in os.listdir(word_dir):
+                if file.startswith('header') and file.endswith('.xml'):
+                    header_files.append(file)
+            
             files_modified = False
             modified_files = []
             
